@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A one-dimensional second factor is included. The zero-dimensional matrix space is excluded from the physical state quantifier.",
+      "clause": "systems-and-state",
+      "conclusion": "The comparison applies to every density operator on those factors satisfying the separately stated condition on the first marginal.",
+      "definitions": "The first matrix factor has two basis labels. Joint matrices have row and column labels formed by pairing a first-system label with a second-system label.",
+      "dependencies": "The finite matrix model uses Mathlib. The marginal and channel extension use the same ordered factors as the joint state.",
+      "hypotheses": "The first factor is the measured qubit. The joint input must be positive semidefinite and have trace one.",
+      "nonvacuity": "A diagonal qubit state with entries one and zero, tensored with a pure second-system state, satisfies these conditions for every positive dimension.",
+      "quantifiers": "Every positive natural number indexes the dimension of the second system, and every joint matrix in that dimension is tested against the input hypotheses.",
+      "scope_and_credit": "Section Three of Liu, Takagi and Lloyd fixes the measured factor and uses a qubit in Conjecture One. Section Two defines the bipartite state notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formally included auxiliary dimension zero in the complete positivity condition gives an empty matrix space and imposes no additional restriction.",
+      "clause": "channel-complete-positivity-and-trace",
+      "conclusion": "These conditions make the local output a density operator, with positivity supplied by the amplification condition and trace preservation by summing the diagonal blocks.",
+      "definitions": "Complete positivity means preservation of positive semidefiniteness after tensoring with the identity. Trace preservation is equality of traces on every qubit matrix.",
+      "dependencies": "Section Three gives the completely positive trace-preserving convention. The localMap definition implements the required tensor extension.",
+      "hypotheses": "Trace preservation and complete positivity are separate implications in the target. Complex linearity is part of the map type.",
+      "nonvacuity": "The identity channel satisfies both conditions for every amplification dimension and is a member of the channel class.",
+      "quantifiers": "The outer quantifier ranges over all complex-linear maps on qubit matrices. The amplified positivity hypothesis ranges over all finite auxiliary dimensions.",
+      "scope_and_credit": "This clause fixes the channel convention used by the original authors. Its scope includes their semiclassical and isotropic special cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same block definition applies to a trivial second system and to outputs with a degenerate first marginal.",
+      "clause": "local-channel-extension",
+      "conclusion": "The output joint matrix is the action of the channel tensored with the identity on the first and second factors respectively.",
+      "definitions": "For each fixed second-system row and column, the target applies the qubit channel to the corresponding qubit matrix block.",
+      "dependencies": "The extension depends on the complex-linear qubit map and the ordered product of the two finite index types.",
+      "hypotheses": "Only the first factor receives the channel. The second-system matrix-unit coefficient is kept at the same row and column labels.",
+      "nonvacuity": "Using the identity as the local channel gives the original joint matrix for every joint input and every second-system dimension.",
+      "quantifiers": "The extension is defined uniformly for every second-system dimension, qubit channel and joint input matrix.",
+      "scope_and_credit": "Section Three, subsection B, describes exactly this local action. The finite block expression is the portal formalization of that action.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal states and rank-deficient states enter the same condition as distinct commuting states with full rank.",
+      "clause": "commutativity-preservation",
+      "conclusion": "The two channel images commute in the same matrix algebra whenever the pair in the premise commutes.",
+      "definitions": "The products in the premise and consequence are ordinary qubit matrix products. Each input is a density operator by positivity and unit trace.",
+      "dependencies": "The equivalence with local discord nongeneration is stated on page four of the paper and credited there to reference Twenty-six.",
+      "hypotheses": "The two positivity and trace assumptions apply independently to the two input matrices. Commutativity of the input pair is a further premise.",
+      "nonvacuity": "Commuting density pairs exist, for example the two complementary diagonal rank-one qubit projectors. The identity channel preserves their commutation.",
+      "quantifiers": "All ordered pairs of qubit density matrices are quantified, and the condition is tested whenever the two inputs commute.",
+      "scope_and_credit": "Liu, Takagi and Lloyd use this class for Conjecture One and cite Hu, Fan, Zhou and Liu for its characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a one-dimensional second system the sum has one term. For an arbitrary positive dimension it sums all diagonal second-factor blocks.",
+      "clause": "marginal-partial-trace",
+      "conclusion": "The resulting two-by-two matrix is the marginal of whichever joint state is being evaluated, including the channel output.",
+      "definitions": "The sum keeps the two first-system indices and contracts the identical second-system index, giving the partial trace over the unmeasured factor.",
+      "dependencies": "The definition uses the ordered finite product indexing and a finite sum. Section Two gives the same reduced operator before Equation Two.",
+      "hypotheses": "The joint matrix is indexed by the measured qubit and the unmeasured system in this order, as in the source definition.",
+      "nonvacuity": "For a product with a normalized second-system state, the partial trace returns the given first-system state.",
+      "quantifiers": "The partial trace is defined for each second-system dimension, joint state and pair of first-system indices.",
+      "scope_and_credit": "The measured marginal used in the source paper is computed in Lean by the displayed coordinate formula for the partial trace.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pure measured marginal has eigenvalues one and zero and is allowed. The output marginal may be degenerate and uses the definition in Equation Two.",
+      "clause": "input-spectral-assumption",
+      "conclusion": "The comparison is required on inputs satisfying the nondegeneracy convention on page four of the fixed paper edition.",
+      "definitions": "The first marginal is a Hermitian qubit matrix. Injectivity of its real eigenvalue function on the two labels expresses simple spectrum.",
+      "dependencies": "The partial trace definition supplies the input marginal. Mathlib provides the Hermitian eigenvalue function used for the spectrum test.",
+      "hypotheses": "The hypothesis is attached to the input marginal. Positivity of the joint state ensures that this marginal is Hermitian.",
+      "nonvacuity": "The tensor product of a pure qubit state with a normalized second-system state realizes a marginal with two distinct eigenvalues.",
+      "quantifiers": "For every admitted input there is a Hermitian witness for its measured marginal whose two indexed eigenvalues are distinct.",
+      "scope_and_credit": "The convention comes from the last paragraph of part one on page four of Liu, Takagi and Lloyd. The conclusion reiterates the generic case on page thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Changing the phases or order of an eigenbasis leaves its pinching unchanged. A degenerate marginal allows all its orthonormal eigenbases in the minimum.",
+      "clause": "spectral-pinching",
+      "conclusion": "Multiplying the joint state on both sides by each extended projector and summing gives the spectral pinching defined on page two.",
+      "definitions": "Each projector is the outer product of one basis column with its conjugate, tensored with the identity matrix on the second factor.",
+      "dependencies": "The projection formula depends on conjugation, the identity on the second system and finite matrix multiplication.",
+      "hypotheses": "The basis is orthonormal and diagonalizes the measured marginal by the spectral-factorization conditions in the discord definition.",
+      "nonvacuity": "Every Hermitian qubit marginal has an orthonormal eigenbasis, and the resulting pinching of a density matrix is again a density matrix.",
+      "quantifiers": "For each eligible ordered orthonormal eigenbasis and each joint state, the sum runs over both basis-vector projectors of the measured qubit.",
+      "scope_and_credit": "Section Two defines the local eigenbasis measurement immediately before Equation One. The two-term form follows from the qubit dimension in Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues contribute zero, including for pure or singular joint states. The natural logarithm gives a fixed positive choice of entropy units.",
+      "clause": "spectral-entropy",
+      "conclusion": "The entropy values enter the discord in the order pinched joint entropy minus the original joint entropy.",
+      "definitions": "The von Neumann entropy is the negative sum of each eigenvalue times its real logarithm, as obtained from the spectral form of the entropy.",
+      "dependencies": "The expression depends on Mathlib eigenvalues for Hermitian matrices and its real logarithm. Section Two uses the same von Neumann entropy in Equations Two and Three.",
+      "hypotheses": "The evaluated matrices are the joint density operator and its pinched density operator. The corresponding Hermitian witness enables spectral evaluation.",
+      "nonvacuity": "A pure product density operator has one eigenvalue equal to one and the other eigenvalues equal to zero, so its entropy is defined and zero.",
+      "quantifiers": "The entropy sum covers every eigenvalue of the whole Hermitian joint matrix once per occurrence in its finite spectral list.",
+      "scope_and_credit": "The paper uses joint-state entropy to define diagonal discord. The Lean expression is its finite-dimensional spectral evaluation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an output degeneracy, every diagonalizing orthonormal basis is admissible. At a simple spectrum the order and phases of the basis leave the pinching unchanged.",
+      "clause": "diagonal-discord-minimum",
+      "conclusion": "IsLeast expresses membership in the candidate entropy differences and comparison below every other candidate. Subtracting the constant input entropy commutes with taking the minimum.",
+      "definitions": "The orthonormal columns of the square basis matrix diagonalize the measured marginal with real eigenvalues. Each candidate is the pinching entropy less the original entropy.",
+      "dependencies": "This clause combines the marginal, pinching and entropy definitions. Equation Two explicitly takes a minimum, and Equation Eight gives an equivalent relative-entropy expression.",
+      "hypotheses": "Hermitian witnesses cover the evaluated joint state and each pinched state. The admissible bases come from the evaluated marginal of that same state.",
+      "nonvacuity": "In finite dimension the diagonalizing orthonormal bases form a nonempty closed subset of the compact unitary group. The continuous pinching entropy has a minimum there.",
+      "quantifiers": "For each evaluated state the candidate values range over all ordered orthonormal eigenbases of its first marginal. The target asks for an attained least value.",
+      "scope_and_credit": "The definition is Liu, Takagi and Lloyd’s diagonal discord on page two. Each occurrence uses its own first marginal, including after a local channel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed, and a channel with a degenerate output marginal is evaluated using the same minimum of pinched entropy differences.",
+      "clause": "monotonicity",
+      "conclusion": "The output discord is less than or equal to the input discord, matching the nonincreasing direction of Conjecture One.",
+      "definitions": "The two uses of isDiagonalDiscord select the attained values of the input state and the output state under the same definition.",
+      "dependencies": "This comparison uses Equation Two and the channel class of Section Three. Corollary Four gives two special classes and Figure Two provides sample evidence.",
+      "hypotheses": "The channel is local, completely positive, trace preserving and commutativity preserving on states. The measured input marginal is nondegenerate.",
+      "nonvacuity": "The identity channel on a qubit gives equality for any admissible state, including pure products with distinct measured eigenvalues.",
+      "quantifiers": "For every allowed channel and every admitted joint input, the two real discord values are obtained from their corresponding spectral measurements.",
+      "scope_and_credit": "The original authors state Conjecture One on page six. Their adjacent mixed-unitary pinching commutation conjecture concerns equality of composed maps.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "545dd76aae4170d9a2b258794a71b5c2e72a917597afe0572d8c0f7624dbc67e",
+  "repository": "lean4human/L4H-20261211-222158-CC0E-DiagonalDiscordMonotonicityUnderLocalQubitChannels",
+  "reviewer_operation": "site-review-PnXwnhqVLf_6jQRYOo1nnB1yPlAlIc3EMRXdy8jzUmQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the original numbered conjecture on page six together with the complete positivity and trace convention in Section Three, the commutativity characterization and input nondegeneracy convention on page four, and the spectral pinching, entropy and attained minimum of Section Two. It checks the finite state and channel ranges, the identity on the unmeasured factor, the application of the marginal separately at input and output, and the weak nonincrease inequality. Equation Eight is the paper’s equivalent relative-entropy form. Corollary Four and Figure Two record partial and numerical evidence for the claim.",
+  "source_digest": "63943e6209d4ec045d0b6d010815f80278cbce62ee531e7948de802de6e2b9c5",
+  "target_id": "proposition"
+}
