@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The measured system $A$ has Hilbert space $\\mathbb C^2$. The unmeasured system $B$ has any positive finite dimension. The input $\\rho_{AB}$ is positive semidefinite with trace one and its marginal $\\rho_A=\\operatorname{Tr}_B\\rho_{AB}$ has two distinct eigenvalues.",
+      "id": "systems-and-state",
+      "lean_fragment": "    ∀ (n : ℕ) (state : Joint n),\n      0 < n → Matrix.PosSemidef state → Matrix.trace state = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The map $\\Phi$ is a complex-linear, completely positive, trace-preserving map on the two-by-two matrices.",
+      "id": "channel-complete-positivity-and-trace",
+      "lean_fragment": "  ∀ channel : Qubit →ₗ[ℂ] Qubit,\n    (∀ x : Qubit, Matrix.trace (channel x) = Matrix.trace x) →\n    (∀ (k : ℕ) (x : Joint k), Matrix.PosSemidef x →\n      Matrix.PosSemidef (localMap k channel x)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\rho'_{AB}=(\\Phi\\otimes\\operatorname{id}_B)(\\rho_{AB})$.",
+      "id": "local-channel-extension",
+      "lean_fragment": "  let localMap (n : ℕ) (channel : Qubit →ₗ[ℂ] Qubit) (state : Joint n) : Joint n :=\n    fun a b => channel (fun i j => state (i, a.2) (j, b.2)) a.1 b.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of qubit density operators $X,Y$, the equality $XY=YX$ implies $\\Phi(X)\\Phi(Y)=\\Phi(Y)\\Phi(X)$. The paper identifies this property of local channels with being discord-nongenerating.",
+      "id": "commutativity-preservation",
+      "lean_fragment": "    (∀ x y : Qubit,\n      Matrix.PosSemidef x → Matrix.trace x = 1 →\n      Matrix.PosSemidef y → Matrix.trace y = 1 →\n      x * y = y * x → channel x * channel y = channel y * channel x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a bipartite state $\\sigma_{AB}$, put $\\sigma_A=\\operatorname{Tr}_B\\sigma_{AB}$.",
+      "id": "marginal-partial-trace",
+      "lean_fragment": "  let marginal (n : ℕ) (state : Joint n) : Qubit :=\n    fun i j => ∑ b : Fin n, state (i, b) (j, b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The input $\\rho_{AB}$ is positive semidefinite with trace one and its marginal $\\rho_A=\\operatorname{Tr}_B\\rho_{AB}$ has two distinct eigenvalues.",
+      "id": "input-spectral-assumption",
+      "lean_fragment": "      0 < n → Matrix.PosSemidef state → Matrix.trace state = 1 →\n      (∃ hm : Matrix.IsHermitian (marginal n state), Function.Injective hm.eigenvalues) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a bipartite state $\\sigma_{AB}$, put $\\sigma_A=\\operatorname{Tr}_B\\sigma_{AB}$. For each orthonormal eigenbasis of $\\sigma_A$, let $P_0,P_1$ be the rank-one orthogonal projectors onto its basis vectors. Define\n$$\n\\pi_{(P_0,P_1)}(\\sigma_{AB})=\\sum_{i=0}^{1}(P_i\\otimes I_B)\\sigma_{AB}(P_i\\otimes I_B),",
+      "id": "spectral-pinching",
+      "lean_fragment": "  let pinch (n : ℕ) (basis : Qubit) (state : Joint n) : Joint n :=\n    let projector : Fin 2 → Joint n := fun i a b =>\n      (basis a.1 i * star (basis b.1 i)) *\n        (1 : Matrix (Fin n) (Fin n) ℂ) a.2 b.2\n    ∑ i : Fin 2, projector i * state * projector i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The von Neumann entropy is $S(\\tau)=-\\sum_j\\lambda_j(\\tau)\\log\\lambda_j(\\tau)$, with eigenvalues counted with multiplicity and $0\\log 0=0$.",
+      "id": "spectral-entropy",
+      "lean_fragment": "  let entropy (n : ℕ) (state : Joint n) (h : Matrix.IsHermitian state) : ℝ :=\n    -(∑ i : Fin 2 × Fin n, h.eigenvalues i * Real.log (h.eigenvalues i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\overline D_A(\\sigma_{AB})=\\min_{(P_0,P_1)} S\\bigl(\\pi_{(P_0,P_1)}(\\sigma_{AB})\\bigr)-S(\\sigma_{AB}).\n$$\nThe minimum ranges over the projectors of all orthonormal eigenbases of the marginal of the state being evaluated. This applies also when the output marginal is degenerate. The von Neumann entropy is $S(\\tau)=-\\sum_j\\lambda_j(\\tau)\\log\\lambda_j(\\tau)$, with eigenvalues counted with multiplicity and $0\\log 0=0$.",
+      "id": "diagonal-discord-minimum",
+      "lean_fragment": "  let isDiagonalDiscord (n : ℕ) (state : Joint n) (value : ℝ) : Prop :=\n    ∃ h : Matrix.IsHermitian state,\n      IsLeast\n        {r : ℝ | ∃ basis : Qubit,\n          Matrix.conjTranspose basis * basis = (1 : Qubit) ∧\n          (∃ eigenvalues : Fin 2 → ℝ,\n            marginal n state = basis *\n              Matrix.diagonal (fun i => (eigenvalues i : ℂ)) * Matrix.conjTranspose basis) ∧\n          ∃ hp : Matrix.IsHermitian (pinch n basis state),\n            r = entropy n (pinch n basis state) hp - entropy n state h}\n        value",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite-dimensional bipartite density operator $\\rho_{AB}$ and every discord-nongenerating channel $\\Phi$ on the qubit $A$, let $\\rho'_{AB}=(\\Phi\\otimes\\operatorname{id}_B)(\\rho_{AB})$. Under the input marginal assumption below, the conjecture asserts that\n$$\n\\overline D_A(\\rho'_{AB})\\leq \\overline D_A(\\rho_{AB}).\n$$",
+      "id": "monotonicity",
+      "lean_fragment": "      (∃ hm : Matrix.IsHermitian (marginal n state), Function.Injective hm.eigenvalues) →\n      ∃ inputDiscord outputDiscord : ℝ,\n        isDiagonalDiscord n state inputDiscord ∧\n        isDiagonalDiscord n (localMap n channel state) outputDiscord ∧\n        outputDiscord ≤ inputDiscord",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0301caca4eac453fbbd51b5dc7ddc465b6f4922a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the finite-dimensional input, the completely positive trace-preserving local channel and the spectral definition of diagonal discord. Its comparison uses the separate measured marginals of the input and output, with optimization over eigenbases if the output marginal is degenerate.",
+      "credit": "Zi-Wen Liu, Ryuji Takagi and Seth Lloyd stated Conjecture One in Diagonal quantum discord. They proved monotonicity for semiclassical and isotropic qubit channels in Corollary Four and reported numerical evidence for three mixed-unitary channels in Figure Two. The channel characterization is credited in the paper to Xueyuan Hu, Heng Fan, Duan-Lu Zhou and Wu-Ming Liu.",
+      "motivation": "The conjecture asks whether every local qubit channel that preserves commutativity of states can only decrease diagonal discord or leave it equal. This would extend the monotonicity known for semiclassical and isotropic qubit channels.",
+      "statement": "For every finite-dimensional bipartite density operator $\\rho_{AB}$ and every discord-nongenerating channel $\\Phi$ on the qubit $A$, let $\\rho'_{AB}=(\\Phi\\otimes\\operatorname{id}_B)(\\rho_{AB})$. Under the input marginal assumption below, the conjecture asserts that\n$$\n\\overline D_A(\\rho'_{AB})\\leq \\overline D_A(\\rho_{AB}).\n$$\n\nFor a bipartite state $\\sigma_{AB}$, put $\\sigma_A=\\operatorname{Tr}_B\\sigma_{AB}$. For each orthonormal eigenbasis of $\\sigma_A$, let $P_0,P_1$ be the rank-one orthogonal projectors onto its basis vectors. Define\n$$\n\\pi_{(P_0,P_1)}(\\sigma_{AB})=\\sum_{i=0}^{1}(P_i\\otimes I_B)\\sigma_{AB}(P_i\\otimes I_B),\n\\qquad\n\\overline D_A(\\sigma_{AB})=\\min_{(P_0,P_1)} S\\bigl(\\pi_{(P_0,P_1)}(\\sigma_{AB})\\bigr)-S(\\sigma_{AB}).\n$$\nThe minimum ranges over the projectors of all orthonormal eigenbases of the marginal of the state being evaluated. This applies also when the output marginal is degenerate. The von Neumann entropy is $S(\\tau)=-\\sum_j\\lambda_j(\\tau)\\log\\lambda_j(\\tau)$, with eigenvalues counted with multiplicity and $0\\log 0=0$.",
+      "title": "Liu–Takagi–Lloyd conjecture on the monotonicity of diagonal discord under local qubit channels"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确给出有限维输入、完全正保迹的局部信道和对角失协的谱定义。信道前后分别使用各自的被测边缘态。输出边缘态简并时，在它的所有标准正交本征基上取最小值。",
+      "credit": "Zi-Wen Liu、Ryuji Takagi 与 Seth Lloyd 在《Diagonal quantum discord》中提出猜想一，在推论四证明半经典与各向同性量子比特信道下的单调性，并在图二报告三个混合酉信道的数值结果。论文将局部不生成失协与保交换的等价刻画归于 Xueyuan Hu、Heng Fan、Duan-Lu Zhou 与 Wu-Ming Liu。",
+      "motivation": "这项猜想询问，所有保持量子态交换性的局部量子比特信道是否都使对角失协减小或保持相等，并由此将已知的半经典和各向同性信道单调性推广到整个保交换信道类。",
+      "statement": "对任意有限维两体密度算子 $\\rho_{AB}$ 和任意作用于量子比特 $A$ 的不生成失协信道 $\\Phi$，令 $\\rho'_{AB}=(\\Phi\\otimes\\operatorname{id}_B)(\\rho_{AB})$。在下述输入边缘态假设下，猜想断言\n$$\n\\overline D_A(\\rho'_{AB})\\leq \\overline D_A(\\rho_{AB}).\n$$\n\n对于两体态 $\\sigma_{AB}$，令 $\\sigma_A=\\operatorname{Tr}_B\\sigma_{AB}$。对 $\\sigma_A$ 的每组标准正交本征基，令 $P_0,P_1$ 为到各本征基向量所张成直线的秩一正交投影。定义\n$$\n\\pi_{(P_0,P_1)}(\\sigma_{AB})=\\sum_{i=0}^{1}(P_i\\otimes I_B)\\sigma_{AB}(P_i\\otimes I_B),\n\\qquad\n\\overline D_A(\\sigma_{AB})=\\min_{(P_0,P_1)} S\\bigl(\\pi_{(P_0,P_1)}(\\sigma_{AB})\\bigr)-S(\\sigma_{AB}).\n$$\n最小值取遍待计算态的边缘态的所有标准正交本征基所确定的投影。输出边缘态简并时也采用此最小值。冯诺伊曼熵为 $S(\\tau)=-\\sum_j\\lambda_j(\\tau)\\log\\lambda_j(\\tau)$，本征值按重数计，且约定 $0\\log 0=0$。",
+      "title": "局部不生成失协的量子比特信道下对角失协的单调性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-222158-CC0E-DiagonalDiscordMonotonicityUnderLocalQubitChannels",
+  "review_scope": {
+    "boundary_cases": "Pure or singular inputs are permitted when the measured spectrum is simple. Zero eigenvalues have zero entropy contribution, the second dimension may be one, and degenerate output marginals use the minimum over their eigenbases.",
+    "correspondence": {
+      "conclusion": "Both values are attained diagonal discords of the specified states, and the output value is at most the input value.",
+      "correspondence": "The finite matrix expressions realize each operation of Equation Two, and the same least-value relation applies to both states in the inequality. The state and channel quantifiers range over the class in the original conjecture and its preceding convention.",
+      "definitions": "The block action represents the channel tensored with the identity. The partial trace gives the measured marginal. The projectors from its orthonormal eigenbasis give the pinching, and the least entropy difference gives Equation Two.",
+      "hypotheses": "The input is a finite-dimensional state with a measured qubit, a positive finite-dimensional second system and a nondegenerate measured marginal. The local qubit map is complex linear, completely positive, trace preserving and commutativity preserving on states.",
+      "reviewer": "site-review-PnXwnhqVLf_6jQRYOo1nnB1yPlAlIc3EMRXdy8jzUmQ",
+      "scope": "The target registers the numbered monotonicity conjecture. The adjacent unnumbered pinching commutation question and the strong continuity conjecture on page ten have separate conclusions and source locations.",
+      "source_statement": "Conjecture One on page six asserts nonincrease under any local discord nongenerating channel when the measured system is a qubit. The input marginal convention and channel characterization occur on page four."
+    },
+    "dependencies": "Equation Two on page two supplies the entropy definition, page four supplies the convention and channel class, and page six supplies the direction. Finite matrix, spectral and real logarithm expressions are drawn from Mathlib.",
+    "domains": "The measured factor is two-dimensional over the complex numbers, and the other factor has arbitrary positive finite dimension. The discord and entropy values are real.",
+    "nonvacuity": "The identity channel and a pure product state with a simple measured spectrum furnish an admitted input in every positive second-system dimension. Complete depolarization is an example where an admitted input can have a degenerate output marginal.",
+    "preparer": "site-publication-0301caca4eac453fbbd51b5dc7ddc465b6f4922a",
+    "reviewer": "site-review-PnXwnhqVLf_6jQRYOo1nnB1yPlAlIc3EMRXdy8jzUmQ",
+    "source_sha256": "63943e6209d4ec045d0b6d010815f80278cbce62ee531e7948de802de6e2b9c5",
+    "target_digest": "dc8d4b374c99359e7ff00318bbfdc93fd1c322b27152449c1bc1844ae36c8020"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zi-Wen Liu",
+      "Ryuji Takagi",
+      "Seth Lloyd"
+    ],
+    "locator": "Section Three, subsection B, part two, qubit case, page six, Conjecture One.",
+    "path": "README.md",
+    "prior_credit": "Liu, Takagi and Lloyd posed the universal qubit monotonicity conjecture and proved monotonicity for semiclassical and isotropic qubit channels in Corollary Four.",
+    "revision": "0301caca4eac453fbbd51b5dc7ddc465b6f4922a",
+    "sha256": "63943e6209d4ec045d0b6d010815f80278cbce62ee531e7948de802de6e2b9c5"
+  },
+  "source_digest": "63943e6209d4ec045d0b6d010815f80278cbce62ee531e7948de802de6e2b9c5",
+  "sources": {
+    "README.md": {
+      "sha256": "63943e6209d4ec045d0b6d010815f80278cbce62ee531e7948de802de6e2b9c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  let Qubit := Matrix (Fin 2) (Fin 2) ℂ\n  let Joint := fun n : ℕ => Matrix (Fin 2 × Fin n) (Fin 2 × Fin n) ℂ\n  let localMap (n : ℕ) (channel : Qubit →ₗ[ℂ] Qubit) (state : Joint n) : Joint n :=\n    fun a b => channel (fun i j => state (i, a.2) (j, b.2)) a.1 b.1\n  let marginal (n : ℕ) (state : Joint n) : Qubit :=\n    fun i j => ∑ b : Fin n, state (i, b) (j, b)\n  let pinch (n : ℕ) (basis : Qubit) (state : Joint n) : Joint n :=\n    let projector : Fin 2 → Joint n := fun i a b =>\n      (basis a.1 i * star (basis b.1 i)) *\n        (1 : Matrix (Fin n) (Fin n) ℂ) a.2 b.2\n    ∑ i : Fin 2, projector i * state * projector i\n  let entropy (n : ℕ) (state : Joint n) (h : Matrix.IsHermitian state) : ℝ :=\n    -(∑ i : Fin 2 × Fin n, h.eigenvalues i * Real.log (h.eigenvalues i))\n  let isDiagonalDiscord (n : ℕ) (state : Joint n) (value : ℝ) : Prop :=\n    ∃ h : Matrix.IsHermitian state,\n      IsLeast\n        {r : ℝ | ∃ basis : Qubit,\n          Matrix.conjTranspose basis * basis = (1 : Qubit) ∧\n          (∃ eigenvalues : Fin 2 → ℝ,\n            marginal n state = basis *\n              Matrix.diagonal (fun i => (eigenvalues i : ℂ)) * Matrix.conjTranspose basis) ∧\n          ∃ hp : Matrix.IsHermitian (pinch n basis state),\n            r = entropy n (pinch n basis state) hp - entropy n state h}\n        value\n  ∀ channel : Qubit →ₗ[ℂ] Qubit,\n    (∀ x : Qubit, Matrix.trace (channel x) = Matrix.trace x) →\n    (∀ (k : ℕ) (x : Joint k), Matrix.PosSemidef x →\n      Matrix.PosSemidef (localMap k channel x)) →\n    (∀ x y : Qubit,\n      Matrix.PosSemidef x → Matrix.trace x = 1 →\n      Matrix.PosSemidef y → Matrix.trace y = 1 →\n      x * y = y * x → channel x * channel y = channel y * channel x) →\n    ∀ (n : ℕ) (state : Joint n),\n      0 < n → Matrix.PosSemidef state → Matrix.trace state = 1 →\n      (∃ hm : Matrix.IsHermitian (marginal n state), Function.Injective hm.eigenvalues) →\n      ∃ inputDiscord outputDiscord : ℝ,\n        isDiagonalDiscord n state inputDiscord ∧\n        isDiagonalDiscord n (localMap n channel state) outputDiscord ∧\n        outputDiscord ≤ inputDiscord\n",
+    "state": "preparing",
+    "target_digest": "dc8d4b374c99359e7ff00318bbfdc93fd1c322b27152449c1bc1844ae36c8020"
+  },
+  "target_id": "proposition"
+}
