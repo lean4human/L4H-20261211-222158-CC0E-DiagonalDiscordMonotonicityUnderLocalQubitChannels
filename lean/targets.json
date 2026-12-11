@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-222158-CC0E-DiagonalDiscordMonotonicityUnderLocalQubitChannels",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite-dimensional bipartite density operator $\\rho_{AB}$ and every discord-nongenerating channel $\\Phi$ on the qubit $A$, let $\\rho'_{AB}=(\\Phi\\otimes\\operatorname{id}_B)(\\rho_{AB})$. Under the input marginal assumption below, the conjecture asserts that\n$$\n\\overline D_A(\\rho'_{AB})\\leq \\overline D_A(\\rho_{AB}).\n$$\n\nFor a bipartite state $\\sigma_{AB}$, put $\\sigma_A=\\operatorname{Tr}_B\\sigma_{AB}$. For each orthonormal eigenbasis of $\\sigma_A$, let $P_0,P_1$ be the rank-one orthogonal projectors onto its basis vectors. Define\n$$\n\\pi_{(P_0,P_1)}(\\sigma_{AB})=\\sum_{i=0}^{1}(P_i\\otimes I_B)\\sigma_{AB}(P_i\\otimes I_B),\n\\qquad\n\\overline D_A(\\sigma_{AB})=\\min_{(P_0,P_1)} S\\bigl(\\pi_{(P_0,P_1)}(\\sigma_{AB})\\bigr)-S(\\sigma_{AB}).\n$$\nThe minimum ranges over the projectors of all orthonormal eigenbases of the marginal of the state being evaluated. This applies also when the output marginal is degenerate. The von Neumann entropy is $S(\\tau)=-\\sum_j\\lambda_j(\\tau)\\log\\lambda_j(\\tau)$, with eigenvalues counted with multiplicity and $0\\log 0=0$.",
+          "title": "Liu–Takagi–Lloyd conjecture on the monotonicity of diagonal discord under local qubit channels",
+          "value": "The conjecture asks whether diagonal discord is nonincreasing under every local commutativity-preserving qubit channel for every finite-dimensional bipartite input with a nondegenerate measured marginal."
+        },
+        "zh": {
+          "statement": "对任意有限维两体密度算子 $\\rho_{AB}$ 和任意作用于量子比特 $A$ 的不生成失协信道 $\\Phi$，令 $\\rho'_{AB}=(\\Phi\\otimes\\operatorname{id}_B)(\\rho_{AB})$。在下述输入边缘态假设下，猜想断言\n$$\n\\overline D_A(\\rho'_{AB})\\leq \\overline D_A(\\rho_{AB}).\n$$\n\n对于两体态 $\\sigma_{AB}$，令 $\\sigma_A=\\operatorname{Tr}_B\\sigma_{AB}$。对 $\\sigma_A$ 的每组标准正交本征基，令 $P_0,P_1$ 为到各本征基向量所张成直线的秩一正交投影。定义\n$$\n\\pi_{(P_0,P_1)}(\\sigma_{AB})=\\sum_{i=0}^{1}(P_i\\otimes I_B)\\sigma_{AB}(P_i\\otimes I_B),\n\\qquad\n\\overline D_A(\\sigma_{AB})=\\min_{(P_0,P_1)} S\\bigl(\\pi_{(P_0,P_1)}(\\sigma_{AB})\\bigr)-S(\\sigma_{AB}).\n$$\n最小值取遍待计算态的边缘态的所有标准正交本征基所确定的投影。输出边缘态简并时也采用此最小值。冯诺伊曼熵为 $S(\\tau)=-\\sum_j\\lambda_j(\\tau)\\log\\lambda_j(\\tau)$，本征值按重数计，且约定 $0\\log 0=0$。",
+          "title": "局部不生成失协的量子比特信道下对角失协的单调性猜想",
+          "value": "猜想询问，对任意被测边缘态非简并的有限维两体输入，任意局部保交换量子比特信道是否都使对角失协单调不增。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zi-Wen Liu",
+          "Ryuji Takagi",
+          "Seth Lloyd"
+        ],
+        "locator": "Section Three, subsection B, part two, qubit case, page six, Conjecture One.",
+        "path": "README.md",
+        "prior_credit": "Liu, Takagi and Lloyd posed the universal qubit monotonicity conjecture and proved monotonicity for semiclassical and isotropic qubit channels in Corollary Four.",
+        "revision": "0301caca4eac453fbbd51b5dc7ddc465b6f4922a",
+        "sha256": "63943e6209d4ec045d0b6d010815f80278cbce62ee531e7948de802de6e2b9c5"
+      },
+      "state": "preparing",
+      "target_digest": "dc8d4b374c99359e7ff00318bbfdc93fd1c322b27152449c1bc1844ae36c8020"
+    }
+  }
 }
